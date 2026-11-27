@@ -14,10 +14,16 @@ def multiply(a, b):
 
 
 def divide(a, b):
+    if b == 0:
+        return float("nan")
     return a / b
 
 
-OPERATIONS = {"+": add, "-": subtract, "*": multiply, "/": divide}
+def power(a, b):
+    return a ** b
+
+
+OPERATIONS = {"+": add, "-": subtract, "*": multiply, "/": divide, "^": power}
 
 
 def calculate(a, op, b):
@@ -29,7 +35,7 @@ def calculate(a, op, b):
 def main():
     print("Simple Calculator")
     a = float(input("First number: "))
-    op = input("Operator (+ - * /): ").strip()
+    op = input("Operator (+ - * / ^): ").strip()
     b = float(input("Second number: "))
     print("Result:", calculate(a, op, b))
 
